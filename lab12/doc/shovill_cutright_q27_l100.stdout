@@ -1,0 +1,141 @@
+[shovill] Hello vscode
+[shovill] You ran: /opt/conda/envs/assembly/bin/shovill --outdir doc/shovill_cutright_q27_l100_out --R1 data/R1.cutright_q27_l100.fastq --R2 data/R2.cutright_q27_l100.fastq --cpus 4 --force
+[shovill] This is shovill 1.4.2
+[shovill] Written by Torsten Seemann
+[shovill] Homepage is https://github.com/tseemann/shovill
+[shovill] Operating system is linux
+[shovill] Perl version is v5.32.1
+[shovill] Machine has 4 CPU cores and 15.62 GB RAM
+[shovill] Using bwa - /opt/conda/envs/assembly/bin/bwa | Version: 0.7.19-r1273
+[shovill] Using csvtk - /opt/conda/envs/assembly/bin/csvtk | Error: unknown flag: --versiom
+[shovill] Using flash - /opt/conda/envs/assembly/bin/flash | FLASH v1.2.11
+[shovill] Using gfa_connector - /opt/conda/envs/assembly/bin/gfa_connector | gfa_connector --version 
+[shovill] Using java - /opt/conda/envs/assembly/bin/java | openjdk version "25.0.2-internal" 2026-01-20
+[shovill] Using kmc - /opt/conda/envs/assembly/bin/kmc | K-Mer Counter (KMC) ver. 3.2.4 (2024-02-09)
+[shovill] Using lighter - /opt/conda/envs/assembly/bin/lighter | Lighter v1.1.3
+[shovill] Using megahit - /opt/conda/envs/assembly/bin/megahit | MEGAHIT v1.2.9
+[shovill] Using megahit_toolkit - /opt/conda/envs/assembly/bin/megahit_toolkit | v1.2.9
+[shovill] Using pilon - /opt/conda/envs/assembly/bin/pilon | Pilon version 1.24 Thu Jan 28 13:00:45 2021 -0500
+[shovill] Using samclip - /opt/conda/envs/assembly/bin/samclip | samclip 0.4.0
+[shovill] Using samtools - /opt/conda/envs/assembly/bin/samtools | Version: 1.24 (using htslib 1.24)
+[shovill] Using seqkit - /opt/conda/envs/assembly/bin/seqkit | Error: unknown flag: --versiom
+[shovill] Using skesa - /opt/conda/envs/assembly/bin/skesa | SKESA 2.5.1
+[shovill] Using spades.py - /opt/conda/envs/assembly/bin/spades.py | SPAdes genome assembler v3.15.5
+[shovill] Using trimmomatic - /opt/conda/envs/assembly/bin/trimmomatic | 0.41
+[shovill] Using velvetg - /opt/conda/envs/assembly/bin/velvetg | Version 1.2.10
+[shovill] Using velveth - /opt/conda/envs/assembly/bin/velveth | Version 1.2.10
+[shovill] Found spades version: 003015000
+[shovill] Will use spades 003015000 options: --isolate and --merged
+[shovill] Using tempdir: /tmp/RvB0yBb5CN
+[shovill] Changing into folder: /workspaces/bioinfolab-2026/lab12/doc/shovill_cutright_q27_l100_out
+[shovill] Collection stats for --R1 and --R2
+[shovill] Running: (seqkit stats --quiet --threads 2  -T \/workspaces\/bioinfolab\-2026\/lab12\/data\/R1\.cutright_q27_l100\.fastq \/workspaces\/bioinfolab\-2026\/lab12\/data\/R2\.cutright_q27_l100\.fastq | csvtk csv2json -t > /tmp/JRkEanlUO6 ) 2>&1 | sed 's/^/[fastq] /' | tee -a shovill.log
+[shovill] min_len = 100
+[shovill] avg_len = 135
+[shovill] max_len = 150
+[shovill] sum_Len = 422059
+[shovill] Estimating genome size by counting unqiue 21-mers > frequency 10 
+[shovill] Running: kmc -sm -m7 -t4 -k21 -ci10 \/workspaces\/bioinfolab\-2026\/lab12\/data\/R1\.cutright_q27_l100\.fastq /tmp/uLTcHqhkDz/kmc /tmp/uLTcHqhkDz 2>&1 | sed 's/^/[kmc] /' | tee -a shovill.log
+[kmc] **
+[kmc] Stage 1: 0%Stage 1: 100%
+[kmc] Stage 2: 0%Stage 2: 18%Stage 2: 29%Stage 2: 38%Stage 2: 45%Stage 2: 51%Stage 2: 57%Stage 2: 61%Stage 2: 66%Stage 2: 70%Stage 2: 73%Stage 2: 76%Stage 2: 79%Stage 2: 81%Stage 2: 83%Stage 2: 85%Stage 2: 87%Stage 2: 89%Stage 2: 91%Stage 2: 92%Stage 2: 93%Stage 2: 94%Stage 2: 95%Stage 2: 96%Stage 2: 97%Stage 2: 98%Stage 2: 99%Stage 2: 100%
+[kmc] 
+[kmc] 
+[kmc] 1st stage: 0.081708s
+[kmc] 2nd stage: 1.3749s
+[kmc] 3rd stage: 0.002679s
+[kmc] Total    : 1.45929s
+[kmc] Tmp size : 0MB
+[kmc] Tmp size strict memory : 0MB
+[kmc] Tmp total: 0MB
+[kmc] 
+[kmc] Stats:
+[kmc]    No. of k-mers below min. threshold :       122161
+[kmc]    No. of k-mers above max. threshold :            0
+[kmc]    No. of unique k-mers               :       122169
+[kmc]    No. of unique counted k-mers       :            8
+[kmc]    Total no. of k-mers                :       193993
+[kmc]    Total no. of reads                 :         1553
+[kmc]    Total no. of super-k-mers          :        29358
+[shovill] Using genome size 8 bp
+[shovill] Estimated sequencing depth: 52757 x
+[shovill] Subsampling reads by factor 0.0028 to get from 52757x to 150x
+[shovill] Running: seqkit sample -p 0.0028 -o R1.sub.fq.gz \/workspaces\/bioinfolab\-2026\/lab12\/data\/R1\.cutright_q27_l100\.fastq 2>&1 | sed 's/^/[seqkit] /' | tee -a shovill.log
+[seqkit] [INFO][0m sample by proportion
+[seqkit] [INFO][0m 6 sequences outputted
+[shovill] Running: seqkit sample -p 0.0028 -o R2.sub.fq.gz \/workspaces\/bioinfolab\-2026\/lab12\/data\/R2\.cutright_q27_l100\.fastq 2>&1 | sed 's/^/[seqkit] /' | tee -a shovill.log
+[seqkit] [INFO][0m sample by proportion
+[seqkit] [INFO][0m 6 sequences outputted
+[shovill] Appending -Xmx15g to _JAVA_OPTIONS
+[shovill] Running: ln -sf R1\.sub\.fq\.gz R1.fq.gz 2>&1 | sed 's/^/[ln] /' | tee -a shovill.log
+[shovill] Running: ln -sf R2\.sub\.fq\.gz R2.fq.gz 2>&1 | sed 's/^/[ln] /' | tee -a shovill.log
+[shovill] Average read length is 135 bp
+[shovill] Automatically setting --minlen to 50
+[shovill] Setting k-mer range to (31 .. 101)
+[shovill] Estimated K-mers: 31 49 67 85 [kn=5, ks=18, kmin=31, kmax=101]
+[shovill] Using kmers: 31,49,67,85
+[shovill] Correcting reads with 'Lighter'
+[shovill] Running: lighter -od . -r R1.fq.gz -r R2.fq.gz -K 32 8 -t 4 -maxcor 1 2>&1 | sed 's/^/[lighter] /' | tee -a shovill.log
+[lighter] [2026-11-17 04:15:13] =============Start====================
+[lighter] [2026-11-17 04:15:13] Scanning the input files to infer alpha(sampling rate)
+[lighter] [2026-11-17 04:15:13] Average coverage is 207.875 and alpha is 0.034
+[lighter] [2026-11-17 04:15:13] Bad quality threshold is ";"
+[lighter] [2026-11-17 04:15:14] Finish sampling kmers
+[lighter] [2026-11-17 04:15:14] Bloom filter A's false positive rate: 0.030372
+[lighter] [2026-11-17 04:15:14] Finish storing trusted kmers
+[lighter] [2026-11-17 04:15:14] Finish error correction
+[lighter] Processed 12 reads:
+[lighter] 	0 are error-free
+[lighter] 	Corrected 0 bases(0.000000 corrections for reads with errors)
+[lighter] 	Trimmed 0 reads with average trimmed bases 0.000000
+[lighter] 	Discard 0 reads
+[shovill] Overlapping/stitching PE reads with 'FLASH'
+[shovill] Running: flash -m 20 -M 150 -d . -o flash -z -t 4 R1.cor.fq.gz R2.cor.fq.gz 2>&1 | sed 's/^//' | tee -a shovill.log
+[FLASH] Starting FLASH v1.2.11
+[FLASH] Fast Length Adjustment of SHort reads
+[FLASH]  
+[FLASH] Input files:
+[FLASH]     R1.cor.fq.gz
+[FLASH]     R2.cor.fq.gz
+[FLASH]  
+[FLASH] Output files:
+[FLASH]     ./flash.extendedFrags.fastq.gz
+[FLASH]     ./flash.notCombined_1.fastq.gz
+[FLASH]     ./flash.notCombined_2.fastq.gz
+[FLASH]     ./flash.hist
+[FLASH]     ./flash.histogram
+[FLASH]  
+[FLASH] Parameters:
+[FLASH]     Min overlap:           20
+[FLASH]     Max overlap:           150
+[FLASH]     Max mismatch density:  0.250000
+[FLASH]     Allow "outie" pairs:   false
+[FLASH]     Cap mismatch quals:    false
+[FLASH]     Combiner threads:      4
+[FLASH]     Input format:          FASTQ, phred_offset=33
+[FLASH]     Output format:         FASTQ, phred_offset=33, gzip
+[FLASH]  
+[FLASH] Starting reader and writer threads
+[FLASH] Starting 4 combiner threads
+[FLASH] Processed 6 read pairs
+[FLASH]  
+[FLASH] Read combination statistics:
+[FLASH]     Total pairs:      6
+[FLASH]     Combined pairs:   0
+[FLASH]     Uncombined pairs: 6
+[FLASH]     Percent combined: 0.00%
+[FLASH]  
+[FLASH] Writing histogram files.
+[FLASH]  
+[FLASH] FLASH v1.2.11 complete!
+[FLASH] 0.002 seconds elapsed
+[shovill] Assembling reads with 'spades'
+[shovill] Running: spades.py -1 flash.notCombined_1.fastq.gz -2 flash.notCombined_2.fastq.gz --isolate --threads 4 --memory 15 -o spades --tmp-dir /tmp/RvB0yBb5CN -k 31,49,67,85  --merged flash.extendedFrags.fastq.gz 2>&1 | sed 's/^/[spades] /' | tee -a shovill.log
+[spades] 
+[spades] 
+[spades] == Error ==  file is empty: /workspaces/bioinfolab-2026/lab12/doc/shovill_cutright_q27_l100_out/flash.extendedFrags.fastq.gz (merged reads, library number: 1, library type: paired-end)
+[spades] 
+[spades] In case you have troubles running SPAdes, you can write to spades.support@cab.spbu.ru
+[spades] or report an issue on our GitHub repository github.com/ablab/spades
+[spades] Please provide us with params.txt and spades.log files from the output directory.
+[shovill] Assembly failed - spades.fasta has zero contigs!

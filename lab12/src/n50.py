@@ -33,3 +33,10 @@ print("contig 개수:", len(lengths))
 print("전체 길이:", sum(lengths))
 print("가장 긴 contig:", max(lengths))
 print("N50:", n50(lengths))
+
+# 모든 contig 길이를 내림차순으로 정렬하여 한 줄에 하나씩 저장한다.
+outfile = sys.argv[2] if len(sys.argv) > 2 else "doc/contig_lengths.txt"
+with open(outfile, "w") as out:
+    for length in sorted(lengths, reverse=True):
+        out.write(str(length) + "\n")
+print("저장:", outfile)

@@ -1,0 +1,272 @@
+[shovill] Hello vscode
+[shovill] You ran: /opt/conda/envs/assembly/bin/shovill --outdir doc/shovill_cutright_q25_l100_out --R1 data/R1.cutright_q25_l100.fastq --R2 data/R2.cutright_q25_l100.fastq --cpus 4 --force
+[shovill] This is shovill 1.4.2
+[shovill] Written by Torsten Seemann
+[shovill] Homepage is https://github.com/tseemann/shovill
+[shovill] Operating system is linux
+[shovill] Perl version is v5.32.1
+[shovill] Machine has 4 CPU cores and 15.62 GB RAM
+[shovill] Using bwa - /opt/conda/envs/assembly/bin/bwa | Version: 0.7.19-r1273
+[shovill] Using csvtk - /opt/conda/envs/assembly/bin/csvtk | Error: unknown flag: --versiom
+[shovill] Using flash - /opt/conda/envs/assembly/bin/flash | FLASH v1.2.11
+[shovill] Using gfa_connector - /opt/conda/envs/assembly/bin/gfa_connector | gfa_connector --version 
+[shovill] Using java - /opt/conda/envs/assembly/bin/java | openjdk version "25.0.2-internal" 2026-01-20
+[shovill] Using kmc - /opt/conda/envs/assembly/bin/kmc | K-Mer Counter (KMC) ver. 3.2.4 (2024-02-09)
+[shovill] Using lighter - /opt/conda/envs/assembly/bin/lighter | Lighter v1.1.3
+[shovill] Using megahit - /opt/conda/envs/assembly/bin/megahit | MEGAHIT v1.2.9
+[shovill] Using megahit_toolkit - /opt/conda/envs/assembly/bin/megahit_toolkit | v1.2.9
+[shovill] Using pilon - /opt/conda/envs/assembly/bin/pilon | Pilon version 1.24 Thu Jan 28 13:00:45 2021 -0500
+[shovill] Using samclip - /opt/conda/envs/assembly/bin/samclip | samclip 0.4.0
+[shovill] Using samtools - /opt/conda/envs/assembly/bin/samtools | Version: 1.24 (using htslib 1.24)
+[shovill] Using seqkit - /opt/conda/envs/assembly/bin/seqkit | Error: unknown flag: --versiom
+[shovill] Using skesa - /opt/conda/envs/assembly/bin/skesa | SKESA 2.5.1
+[shovill] Using spades.py - /opt/conda/envs/assembly/bin/spades.py | SPAdes genome assembler v3.15.5
+[shovill] Using trimmomatic - /opt/conda/envs/assembly/bin/trimmomatic | 0.41
+[shovill] Using velvetg - /opt/conda/envs/assembly/bin/velvetg | Version 1.2.10
+[shovill] Using velveth - /opt/conda/envs/assembly/bin/velveth | Version 1.2.10
+[shovill] Found spades version: 003015000
+[shovill] Will use spades 003015000 options: --isolate and --merged
+[shovill] Using tempdir: /tmp/fNo3Qn_a2H
+[shovill] Changing into folder: /workspaces/bioinfolab-2026/lab12/doc/shovill_cutright_q25_l100_out
+[shovill] Collection stats for --R1 and --R2
+[shovill] Running: (seqkit stats --quiet --threads 2  -T \/workspaces\/bioinfolab\-2026\/lab12\/data\/R1\.cutright_q25_l100\.fastq \/workspaces\/bioinfolab\-2026\/lab12\/data\/R2\.cutright_q25_l100\.fastq | csvtk csv2json -t > /tmp/BXxJOSCFEa ) 2>&1 | sed 's/^/[fastq] /' | tee -a shovill.log
+[shovill] min_len = 100
+[shovill] avg_len = 140
+[shovill] max_len = 150
+[shovill] sum_Len = 1284908
+[shovill] Estimating genome size by counting unqiue 21-mers > frequency 10 
+[shovill] Running: kmc -sm -m7 -t4 -k21 -ci10 \/workspaces\/bioinfolab\-2026\/lab12\/data\/R1\.cutright_q25_l100\.fastq /tmp/z1aRALLUzR/kmc /tmp/z1aRALLUzR 2>&1 | sed 's/^/[kmc] /' | tee -a shovill.log
+[kmc] **
+[kmc] Stage 1: 0%Stage 1: 100%
+[kmc] Stage 2: 0%Stage 2: 14%Stage 2: 24%Stage 2: 32%Stage 2: 38%Stage 2: 44%Stage 2: 49%Stage 2: 54%Stage 2: 58%Stage 2: 62%Stage 2: 65%Stage 2: 69%Stage 2: 71%Stage 2: 74%Stage 2: 77%Stage 2: 79%Stage 2: 81%Stage 2: 83%Stage 2: 84%Stage 2: 86%Stage 2: 87%Stage 2: 89%Stage 2: 90%Stage 2: 91%Stage 2: 92%Stage 2: 93%Stage 2: 94%Stage 2: 95%Stage 2: 96%Stage 2: 97%Stage 2: 98%Stage 2: 99%Stage 2: 100%
+[kmc] 
+[kmc] 
+[kmc] 1st stage: 0.094352s
+[kmc] 2nd stage: 1.38216s
+[kmc] 3rd stage: 0.002637s
+[kmc] Total    : 1.47915s
+[kmc] Tmp size : 0MB
+[kmc] Tmp size strict memory : 0MB
+[kmc] Tmp total: 0MB
+[kmc] 
+[kmc] Stats:
+[kmc]    No. of k-mers below min. threshold :       190637
+[kmc]    No. of k-mers above max. threshold :            0
+[kmc]    No. of unique k-mers               :       191921
+[kmc]    No. of unique counted k-mers       :         1284
+[kmc]    Total no. of k-mers                :       583159
+[kmc]    Total no. of reads                 :         4573
+[kmc]    Total no. of super-k-mers          :        88255
+[shovill] Using genome size 1284 bp
+[shovill] Estimated sequencing depth: 1000 x
+[shovill] Subsampling reads by factor 0.1500 to get from 1000x to 150x
+[shovill] Running: seqkit sample -p 0.1500 -o R1.sub.fq.gz \/workspaces\/bioinfolab\-2026\/lab12\/data\/R1\.cutright_q25_l100\.fastq 2>&1 | sed 's/^/[seqkit] /' | tee -a shovill.log
+[seqkit] [INFO][0m sample by proportion
+[seqkit] [INFO][0m 668 sequences outputted
+[shovill] Running: seqkit sample -p 0.1500 -o R2.sub.fq.gz \/workspaces\/bioinfolab\-2026\/lab12\/data\/R2\.cutright_q25_l100\.fastq 2>&1 | sed 's/^/[seqkit] /' | tee -a shovill.log
+[seqkit] [INFO][0m sample by proportion
+[seqkit] [INFO][0m 668 sequences outputted
+[shovill] Appending -Xmx15g to _JAVA_OPTIONS
+[shovill] Running: ln -sf R1\.sub\.fq\.gz R1.fq.gz 2>&1 | sed 's/^/[ln] /' | tee -a shovill.log
+[shovill] Running: ln -sf R2\.sub\.fq\.gz R2.fq.gz 2>&1 | sed 's/^/[ln] /' | tee -a shovill.log
+[shovill] Average read length is 140 bp
+[shovill] Automatically setting --minlen to 50
+[shovill] Setting k-mer range to (31 .. 105)
+[shovill] Estimated K-mers: 31 49 67 85 103 [kn=5, ks=18, kmin=31, kmax=105]
+[shovill] Using kmers: 31,49,67,85,103
+[shovill] Correcting reads with 'Lighter'
+[shovill] Running: lighter -od . -r R1.fq.gz -r R2.fq.gz -K 32 1284 -t 4 -maxcor 1 2>&1 | sed 's/^/[lighter] /' | tee -a shovill.log
+[lighter] [2026-11-17 04:15:08] =============Start====================
+[lighter] [2026-11-17 04:15:08] Scanning the input files to infer alpha(sampling rate)
+[lighter] [2026-11-17 04:15:08] Average coverage is 145.798 and alpha is 0.048
+[lighter] [2026-11-17 04:15:08] Bad quality threshold is "4"
+[lighter] [2026-11-17 04:15:09] Finish sampling kmers
+[lighter] [2026-11-17 04:15:09] Bloom filter A's false positive rate: 0.577409
+[lighter] [2026-11-17 04:15:09] Finish storing trusted kmers
+[lighter] [2026-11-17 04:15:09] Finish error correction
+[lighter] Processed 1336 reads:
+[lighter] 	0 are error-free
+[lighter] 	Corrected 0 bases(0.000000 corrections for reads with errors)
+[lighter] 	Trimmed 0 reads with average trimmed bases 0.000000
+[lighter] 	Discard 0 reads
+[shovill] Overlapping/stitching PE reads with 'FLASH'
+[shovill] Running: flash -m 20 -M 150 -d . -o flash -z -t 4 R1.cor.fq.gz R2.cor.fq.gz 2>&1 | sed 's/^//' | tee -a shovill.log
+[FLASH] Starting FLASH v1.2.11
+[FLASH] Fast Length Adjustment of SHort reads
+[FLASH]  
+[FLASH] Input files:
+[FLASH]     R1.cor.fq.gz
+[FLASH]     R2.cor.fq.gz
+[FLASH]  
+[FLASH] Output files:
+[FLASH]     ./flash.extendedFrags.fastq.gz
+[FLASH]     ./flash.notCombined_1.fastq.gz
+[FLASH]     ./flash.notCombined_2.fastq.gz
+[FLASH]     ./flash.hist
+[FLASH]     ./flash.histogram
+[FLASH]  
+[FLASH] Parameters:
+[FLASH]     Min overlap:           20
+[FLASH]     Max overlap:           150
+[FLASH]     Max mismatch density:  0.250000
+[FLASH]     Allow "outie" pairs:   false
+[FLASH]     Cap mismatch quals:    false
+[FLASH]     Combiner threads:      4
+[FLASH]     Input format:          FASTQ, phred_offset=33
+[FLASH]     Output format:         FASTQ, phred_offset=33, gzip
+[FLASH]  
+[FLASH] Starting reader and writer threads
+[FLASH] Starting 4 combiner threads
+[FLASH] Processed 668 read pairs
+[FLASH]  
+[FLASH] Read combination statistics:
+[FLASH]     Total pairs:      668
+[FLASH]     Combined pairs:   1
+[FLASH]     Uncombined pairs: 667
+[FLASH]     Percent combined: 0.15%
+[FLASH]  
+[FLASH] Writing histogram files.
+[FLASH]  
+[FLASH] FLASH v1.2.11 complete!
+[FLASH] 0.041 seconds elapsed
+[shovill] Assembling reads with 'spades'
+[shovill] Running: spades.py -1 flash.notCombined_1.fastq.gz -2 flash.notCombined_2.fastq.gz --isolate --threads 4 --memory 15 -o spades --tmp-dir /tmp/fNo3Qn_a2H -k 31,49,67,85,103  --merged flash.extendedFrags.fastq.gz 2>&1 | sed 's/^/[spades] /' | tee -a shovill.log
+[spades] Command line: /opt/conda/envs/assembly/bin/spades.py	-1	/workspaces/bioinfolab-2026/lab12/doc/shovill_cutright_q25_l100_out/flash.notCombined_1.fastq.gz	-2	/workspaces/bioinfolab-2026/lab12/doc/shovill_cutright_q25_l100_out/flash.notCombined_2.fastq.gz	--isolate	--threads	4	--memory	15	-o	/workspaces/bioinfolab-2026/lab12/doc/shovill_cutright_q25_l100_out/spades	--tmp-dir	/tmp/fNo3Qn_a2H	-k	31,49,67,85,103	--merged	/workspaces/bioinfolab-2026/lab12/doc/shovill_cutright_q25_l100_out/flash.extendedFrags.fastq.gz	
+[spades] 
+[spades] System information:
+[spades]   SPAdes version: 3.15.5
+[spades]   Python version: 3.10.22
+[spades]   OS: Linux-6.8.0-1070-azure-x86_64-with-glibc2.35
+[spades] 
+[spades] Output dir: /workspaces/bioinfolab-2026/lab12/doc/shovill_cutright_q25_l100_out/spades
+[spades] Mode: ONLY assembling (without read error correction)
+[spades] Debug mode is turned OFF
+[spades] 
+[spades] Dataset parameters:
+[spades]   Isolate mode
+[spades]   Reads:
+[spades]     Library number: 1, library type: paired-end
+[spades]       orientation: fr
+[spades]       left reads: ['/workspaces/bioinfolab-2026/lab12/doc/shovill_cutright_q25_l100_out/flash.notCombined_1.fastq.gz']
+[spades]       right reads: ['/workspaces/bioinfolab-2026/lab12/doc/shovill_cutright_q25_l100_out/flash.notCombined_2.fastq.gz']
+[spades]       interlaced reads: not specified
+[spades]       single reads: not specified
+[spades]       merged reads: ['/workspaces/bioinfolab-2026/lab12/doc/shovill_cutright_q25_l100_out/flash.extendedFrags.fastq.gz']
+[spades] Assembly parameters:
+[spades]   k: [31, 49, 67, 85, 103]
+[spades]   Repeat resolution is enabled
+[spades]   Mismatch careful mode is turned OFF
+[spades]   MismatchCorrector will be SKIPPED
+[spades]   Coverage cutoff is turned OFF
+[spades] Other parameters:
+[spades]   Dir for temp files: /tmp/fNo3Qn_a2H
+[spades]   Threads: 4
+[spades]   Memory limit (in Gb): 15
+[spades] 
+[spades] 
+[spades] ======= SPAdes pipeline started. Log can be found here: /workspaces/bioinfolab-2026/lab12/doc/shovill_cutright_q25_l100_out/spades/spades.log
+[spades] 
+[spades] /workspaces/bioinfolab-2026/lab12/doc/shovill_cutright_q25_l100_out/flash.notCombined_1.fastq.gz: max reads length: 150
+[spades] /workspaces/bioinfolab-2026/lab12/doc/shovill_cutright_q25_l100_out/flash.notCombined_2.fastq.gz: max reads length: 150
+[spades] Files with merged reads were ignored.
+[spades] 
+[spades] Reads length: 150
+[spades] 
+[spades] 
+[spades] ===== Before start started. 
+[spades] 
+[spades] 
+[spades] ===== Assembling started. 
+[spades] 
+[spades] 
+[spades] ===== K31 started. 
+[spades] 
+[spades] 
+[spades] == Running: /opt/conda/envs/assembly/bin/spades-core /workspaces/bioinfolab-2026/lab12/doc/shovill_cutright_q25_l100_out/spades/K31/configs/config.info /workspaces/bioinfolab-2026/lab12/doc/shovill_cutright_q25_l100_out/spades/K31/configs/isolate_mode.info
+[spades] 
+[spades]   0:00:00.000     1M / 29M   INFO    General                 (main.cpp                  :  99)   Loaded config from /workspaces/bioinfolab-2026/lab12/doc/shovill_cutright_q25_l100_out/spades/K31/configs/config.info
+[spades]   0:00:00.000     1M / 29M   INFO    General                 (main.cpp                  :  99)   Loaded config from /workspaces/bioinfolab-2026/lab12/doc/shovill_cutright_q25_l100_out/spades/K31/configs/isolate_mode.info
+[spades]   0:00:00.000     1M / 29M   INFO    General                 (memory_limit.cpp          :  54)   Memory limit set to 15 Gb
+[spades]   0:00:00.000     1M / 29M   INFO    General                 (main.cpp                  : 107)   Starting SPAdes, built from N/A, git revision N/A
+[spades]   0:00:00.000     1M / 29M   INFO    General                 (main.cpp                  : 108)   Maximum k-mer length: 128
+[spades]   0:00:00.000     1M / 29M   INFO    General                 (main.cpp                  : 109)   Assembling dataset (/workspaces/bioinfolab-2026/lab12/doc/shovill_cutright_q25_l100_out/spades/dataset.info) with K=31
+[spades]   0:00:00.000     1M / 29M   INFO    General                 (main.cpp                  : 110)   Maximum # of threads to use (adjusted due to OMP capabilities): 4
+[spades]   0:00:00.000     1M / 29M   INFO    General                 (pipeline.cpp              : 212)   SPAdes started
+[spades]   0:00:00.000     1M / 29M   INFO    General                 (pipeline.cpp              : 225)   Starting from stage: read_conversion
+[spades]   0:00:00.000     1M / 29M   INFO    General                 (pipeline.cpp              : 231)   Two-step repeat resolution disabled
+[spades]   0:00:00.000     1M / 29M   INFO   GraphCore                (graph_core.hpp            : 672)   Graph created, vertex min_id: 3, edge min_id: 3
+[spades]   0:00:00.000     1M / 29M   INFO   GraphCore                (graph_core.hpp            : 673)   Vertex size: 48, edge size: 40
+[spades]   0:00:00.000     1M / 29M   INFO    General                 (edge_index.hpp            : 113)   Size of edge index entries: 12/8
+[spades]   0:00:00.000     1M / 29M   INFO   StageManager             (stage.cpp                 : 185)   STAGE == Binary Read Conversion (id: read_conversion)
+[spades]   0:00:00.000     1M / 29M   INFO    General                 (read_converter.cpp        :  72)   Converting reads to binary format for library #0 (takes a while)
+[spades]   0:00:00.000     1M / 29M   INFO    General                 (read_converter.cpp        :  73)   Converting paired reads
+[spades]   0:00:00.011    63M / 63M   INFO    General                 (binary_converter.cpp      : 111)   667 reads written
+[spades]   0:00:00.011    41M / 41M   INFO    General                 (read_converter.cpp        :  86)   Converting single reads
+[spades]   0:00:00.012    51M / 51M   INFO    General                 (binary_converter.cpp      : 111)   0 reads written
+[spades]   0:00:00.012    41M / 41M   INFO    General                 (read_converter.cpp        :  92)   Converting merged reads
+[spades]   0:00:00.015    71M / 71M   INFO    General                 (binary_converter.cpp      : 111)   1 reads written
+[spades]   0:00:00.017     1M / 29M   INFO   StageManager             (stage.cpp                 : 185)   STAGE == de Bruijn graph construction (id: construction)
+[spades]   0:00:00.018     1M / 29M   INFO    General                 (construction.cpp          : 153)   Max read length 197
+[spades]   0:00:00.018     1M / 29M   INFO    General                 (construction.cpp          : 156)   Max read length without merged 150
+[spades]   0:00:00.018     1M / 29M   INFO    General                 (construction.cpp          : 159)   Average read length 140.196
+[spades]   0:00:00.018     1M / 29M   INFO    General                 (stage.cpp                 : 117)   PROCEDURE == k+1-mer counting (id: construction:kpomer_counting)
+[spades]   0:00:00.018     1M / 29M   INFO    General                 (kmer_index_builder.hpp    : 243)   Splitting kmer instances into 40 files using 4 threads. This might take a while.
+[spades]   0:00:00.018     1M / 29M   INFO    General                 (file_limit.hpp            :  42)   Open file limit set to 524288
+[spades]   0:00:00.018     1M / 29M   INFO    General                 (kmer_splitter.hpp         :  93)   Memory available for splitting buffers: 1.24998 Gb
+[spades]   0:00:00.018     1M / 29M   INFO    General                 (kmer_splitter.hpp         : 101)   Using cell size of 1677721
+[spades]   0:00:00.028     1M / 29M   INFO    General                 (kmer_splitters.hpp        : 131)   Used 2670 reads
+[spades]   0:00:00.028     1M / 29M   INFO    General                 (kmer_index_builder.hpp    : 249)   Starting k-mer counting.
+[spades]   0:00:00.032     1M / 29M   INFO    General                 (kmer_index_builder.hpp    : 260)   K-mer counting done. There are 108238 kmers in total.
+[spades]   0:00:00.032     1M / 29M   INFO    General                 (stage.cpp                 : 117)   PROCEDURE == Extension index construction (id: construction:extension_index_construction)
+[spades]   0:00:00.033     1M / 29M   INFO   K-mer Index Building     (kmer_index_builder.hpp    : 438)   Building kmer index
+[spades]   0:00:00.033     1M / 29M   INFO    General                 (kmer_index_builder.hpp    : 243)   Splitting kmer instances into 40 files using 4 threads. This might take a while.
+[spades]   0:00:00.033     1M / 29M   INFO    General                 (file_limit.hpp            :  42)   Open file limit set to 524288
+[spades]   0:00:00.033     1M / 29M   INFO    General                 (kmer_splitter.hpp         :  93)   Memory available for splitting buffers: 1.24998 Gb
+[spades]   0:00:00.034     1M / 29M   INFO    General                 (kmer_splitter.hpp         : 101)   Using cell size of 1677721
+[spades]   0:00:00.051  2401M / 2401M INFO    General                 (kmer_splitters.hpp        : 194)   Processed 108238 kmers
+[spades]   0:00:00.051  2401M / 2401M INFO    General                 (kmer_splitters.hpp        : 199)   Used 108238 kmers.
+[spades]   0:00:00.051     1M / 29M   INFO    General                 (kmer_index_builder.hpp    : 249)   Starting k-mer counting.
+[spades]   0:00:00.055     1M / 29M   INFO    General                 (kmer_index_builder.hpp    : 260)   K-mer counting done. There are 108714 kmers in total.
+[spades]   0:00:00.055     1M / 29M   INFO   K-mer Index Building     (kmer_index_builder.hpp    : 395)   Building perfect hash indices
+[spades]   0:00:00.061     1M / 29M   INFO   K-mer Index Building     (kmer_index_builder.hpp    : 431)   Index built. Total 108714 kmers, 109200 bytes occupied (8.03576 bits per kmer).
+[spades]   0:00:00.061     1M / 29M   INFO    General                 (kmer_index_builder.hpp    : 169)   Merging final buckets.
+[spades]   0:00:00.066     1M / 29M   INFO   DeBruijnExtensionIndexBu (kmer_extension_index_build: 100)   Building k-mer extensions from k+1-mers
+[spades]   0:00:00.092     1M / 29M   INFO   DeBruijnExtensionIndexBu (kmer_extension_index_build: 105)   Building k-mer extensions from k+1-mers finished.
+[spades]   0:00:00.093     1M / 29M   INFO    General                 (stage.cpp                 : 117)   PROCEDURE == Early tip clipping (id: construction:early_tip_clipper)
+[spades]   0:00:00.096     1M / 29M   INFO    General                 (construction.cpp          : 301)   Early tip clipper length bound set as (RL - K)
+[spades]   0:00:00.105     1M / 29M   INFO   Early tip clipping       (early_simplification.hpp  :  47)   Early tip clipping
+[spades]   0:00:00.129     1M / 29M   INFO   Early tip clipping       (early_simplification.hpp  :  82)   #tipped junctions: 210
+[spades]   0:00:00.137     1M / 29M   INFO   Early tip clipping       (early_simplification.hpp  :  93)   Clipped tips: 210
+[spades]   0:00:00.138     1M / 29M   INFO   Early tip clipping       (early_simplification.hpp  :  49)   4088 32-mers were removed by early tip clipper
+[spades]   0:00:00.138     1M / 29M   INFO    General                 (stage.cpp                 : 117)   PROCEDURE == Condensing graph (id: construction:graph_condensing)
+[spades]   0:00:00.139     1M / 29M   INFO   UnbranchingPathExtractor (debruijn_graph_constructor: 354)   Extracting unbranching paths
+[spades]   0:00:00.155     1M / 29M   INFO   UnbranchingPathExtractor (debruijn_graph_constructor: 373)   Extracting unbranching paths finished. 974 sequences extracted
+[spades]   0:00:00.165     1M / 29M   INFO   UnbranchingPathExtractor (debruijn_graph_constructor: 309)   Collecting perfect loops
+[spades]   0:00:00.172     1M / 29M   INFO   UnbranchingPathExtractor (debruijn_graph_constructor: 342)   Collecting perfect loops finished. 0 loops collected
+[spades]   0:00:00.173     1M / 29M   INFO    General                 (debruijn_graph_constructor: 487)   Total 1948 edges to create
+[spades]   0:00:00.173     1M / 29M   INFO    General                 (debruijn_graph_constructor: 489)   Collecting link records
+[spades]   0:00:00.173     1M / 29M   INFO    General                 (debruijn_graph_constructor: 491)   Ordering link records
+[spades]   0:00:00.176     1M / 29M   INFO    General                 (debruijn_graph_constructor: 493)   Sorting done
+[spades]   0:00:00.176     1M / 29M   INFO    General                 (debruijn_graph_constructor: 503)   Total 1450 vertices to create
+[spades]   0:00:00.176     1M / 29M   INFO    General                 (debruijn_graph_constructor: 506)   Connecting the graph
+[spades]   0:00:00.177     1M / 29M   INFO    General                 (stage.cpp                 : 117)   PROCEDURE == Filling coverage indices (PHM) (id: construction:coverage_filling_phm)
+[spades]   0:00:00.177     1M / 29M   INFO   K-mer Index Building     (kmer_index_builder.hpp    : 395)   Building perfect hash indices
+[spades]   0:00:00.188     1M / 29M   INFO   K-mer Index Building     (kmer_index_builder.hpp    : 431)   Index built. Total 108238 kmers, 108824 bytes occupied (8.04331 bits per kmer).
+[spades]   0:00:00.189     2M / 29M   INFO    General                 (coverage_hash_map_builder.:  47)   Collecting k-mer coverage information from reads, this takes a while.
+[spades]   0:00:00.197     2M / 29M   INFO    General                 (construction.cpp          : 430)   Filling coverage and flanking coverage from PHM
+[spades]   0:00:00.207     2M / 29M   INFO    General                 (coverage_filling.hpp      :  82)   Processed 1948 edges
+[spades]   0:00:00.217     1M / 29M   INFO   StageManager             (stage.cpp                 : 185)   STAGE == EC Threshold Finding (id: ec_threshold_finder)
+[spades]   0:00:00.217     1M / 29M   ERROR   General                 (kmer_coverage_model.cpp   : 187)   Invalid kmer coverage histogram, make sure that the coverage is indeed uniform
+[spades] 
+[spades] 
+[spades] == Error ==  system call for: "['/opt/conda/envs/assembly/bin/spades-core', '/workspaces/bioinfolab-2026/lab12/doc/shovill_cutright_q25_l100_out/spades/K31/configs/config.info', '/workspaces/bioinfolab-2026/lab12/doc/shovill_cutright_q25_l100_out/spades/K31/configs/isolate_mode.info']" finished abnormally, OS return value: 21
+[spades] None
+[spades] 
+[spades] In case you have troubles running SPAdes, you can write to spades.support@cab.spbu.ru
+[spades] or report an issue on our GitHub repository github.com/ablab/spades
+[spades] Please provide us with params.txt and spades.log files from the output directory.
+[spades] 
+[spades] SPAdes log can be found here: /workspaces/bioinfolab-2026/lab12/doc/shovill_cutright_q25_l100_out/spades/spades.log
+[spades] 
+[spades] Thank you for using SPAdes!
+[shovill] Assembly failed - spades.fasta has zero contigs!
